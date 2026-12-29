@@ -1,0 +1,22 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.saildrop.two" android:versionCode="5" android:versionName="2.5">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/><uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/><application android:label="SailDrop 2" android:icon="@drawable/icon" android:allowBackup="false" android:theme="@android:style/Theme.Light.NoTitleBar">
+  <activity android:name=".Send" android:label="随手记 · SailDrop 2" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="stateAlwaysHidden|adjustResize">
+   <intent-filter>
+    <action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/>
+   </intent-filter>
+   <intent-filter>
+    <action android:name="android.intent.action.SEND"/>
+    <action android:name="android.intent.action.SEND_MULTIPLE"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+    <data android:mimeType="image/*"/><data android:mimeType="text/*"/><data android:mimeType="application/*"/><data android:mimeType="video/*"/><data android:mimeType="audio/*"/><data android:mimeType="*/*"/>
+   </intent-filter>
+   <intent-filter>
+    <action android:name="android.intent.action.VIEW"/>
+    <category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/>
+    <data android:scheme="saildrop2" android:host="pair"/>
+   </intent-filter>
+  </activity>
+ <service android:name=".Job" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE"/></application>
+</manifest>
